@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Auntie Agi Fresh Eggs and Healthy Poultry</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffdf5;
+    color: #333;
+}
+
+header {
+    background: #27632d;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+nav {
+    background: #f4a900;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(#0008,#0008),
+    url('Poultry-Layer-production.jpg');
+    center/cover;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero button {
+    background: #f4a900;
+    border: none;
+    padding: 14px 25px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+section {
+    padding: 45px 7%;
+}
+
+.section-title {
+    text-align: center;
+    color: #27632d;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    color: #27632d;
+    margin: 15px 0;
+}
+
+.price {
+    color: #d18a00;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.product-card input {
+    width: 65px;
+    padding: 8px;
+    margin: 10px;
+}
+
+.product-card button {
+    background: #27632d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cart {
+    background: #f4f4e9;
+}
+
+.cart-item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-total {
+    color: #27632d;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.order-btn {
+    background: #128c3a;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    margin-top: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.remove-btn {
+    background: #b52b27;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.contact {
+    background: #27632d;
+    color: white;
+    text-align: center;
+}
+
+footer {
+    background: #172d19;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AUNTIE AGI</h1>
+    <p>Fresh Eggs and Healthy Poultry for Sale</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#eggs">Eggs</a>
+    <a href="#poultry">Poultry</a>
+    <a href="#cart">Shopping Cart</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Auntie Agi's Shop</h2>
+    <p>Fresh Eggs and Healthy Poultry at Affordable Prices</p>
+    <button onclick="location.href='#eggs'">Shop Now</button>
+    
+</div>
+
+<!-- EGGS SECTION -->
+
+<section id="eggs">
+
+<h2 class="section-title">OUR FRESH EGGS</h2>
+
+<div class="products">
+
+<div class="product-card">
+<img src="egg 1.jpg" alt="Small eggs">
+<h3>Small Eggs</h3>
+<p>Fresh small eggs per crate.</p>
+<p class="price">GH₵45 / Crate</p>
+<input type="number" id="small" value="1" min="1">
+<br>
+<button onclick="addToCart('Small Eggs',45,'small')">Add to Cart</button>
+</div>
+
+<div class="product-card">
+<img src="egg 2.jpg" alt="Medium eggs">
+<h3>Medium Eggs</h3>
+<p>Quality medium eggs per crate.</p>
+<p class="price">GH₵55 / Crate</p>
+<input type="number" id="medium" value="1" min="1">
+<br>
+<button onclick="addToCart('Medium Eggs',55,'medium')">Add to Cart</button>
+</div>
+
+<div class="product-card">
+<img src="egg4.jpg" alt="Large eggs">
+<h3>Large Eggs</h3>
+<p>Fresh large eggs per crate.</p>
+<p class="price">GH₵60 / Crate</p>
+<input type="number" id="large" value="1" min="1">
+<br>
+<button onclick="addToCart('Large Eggs',60,'large')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- POULTRY SECTION -->
+
+<section id="poultry">
+
+<h2 class="section-title">OUR HEALTHY POULTRY</h2>
+
+<div class="products">
+
+<div class="product-card">
+<img src="egg5.jpg" alt="Poultry">
+<h3>Poultry</h3>
+<p>Healthy and quality poultry.</p>
+<p class="price">GH₵150</p>
+<input type="number" id="poultry150" value="1" min="1">
+<br>
+<button onclick="addToCart('Poultry - GH₵150',150,'poultry150')">Add to Cart</button>
+</div>
+
+<div class="product-card">
+<img src="Poultry-Layer-production.jpg" alt="Poultry">
+<h3>Poultry</h3>
+<p>Fresh and healthy poultry.</p>
+<p class="price">GH₵200</p>
+<input type="number" id="poultry200" value="1" min="1">
+<br>
+<button onclick="addToCart('Poultry - GH₵200',200,'poultry200')">Add to Cart</button>
+</div>
+
+<div class="product-card">
+<img src="egg6.jpg" alt="Poultry">
+<h3>Poultry</h3>
+<p>Quality poultry available.</p>
+<p class="price">GH₵250</p>
+<input type="number" id="poultry250" value="1" min="1">
+<br>
+<button onclick="addToCart('Poultry - GH₵250',250,'poultry250')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- SHOPPING CART -->
+
+<section id="cart">
+
+<h2 class="section-title">YOUR SHOPPING CART</h2>
+
+<div id="cart-items">
+<p>Your cart is empty.</p>
+</div>
+
+<p class="cart-total">
+Total: GH₵<span id="total">0</span>
+</p>
+
+<button class="order-btn" onclick="checkout('whatsapp')">
+Order Through WhatsApp
+</button>
+
+<button class="order-btn" onclick="checkout('sms')">
+Order via SMS
+</button>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2>CONTACT AUNTIE AGI</h2>
+
+<br>
+
+<p>Location: Adjen Kotoku, near Warehouse, Accra.</p>
+
+<br>
+
+<p>Phone: 0548601942</p>
+
+<br>
+
+<p>Thank you for choosing Auntie Agi Fresh Eggs and Healthy Poultry.</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Auntie Agi Fresh Eggs and Healthy Poultry.</p>
+
+<p>Quality | Freshness | Customer Satisfaction</p>
+
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price, inputId) {
+
+    let quantity = parseInt(document.getElementById(inputId).value);
+
+    if (isNaN(quantity) || quantity < 1) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: quantity
+        });
+    }
+
+    displayCart();
+
+    alert(name + " added to your cart!");
+}
+
+function displayCart() {
+
+    let cartItems = document.getElementById("cart-items");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item,index) => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <strong>${item.name}</strong><br>
+                Quantity: ${item.quantity}<br>
+                Price: GH₵${item.price}<br>
+                Subtotal: GH₵${subtotal}
+
+                <button class="remove-btn"
+                onclick="removeItem(${index})">
+                Remove
+                </button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    displayCart();
+}
+
+function checkout(method) {
+
+    if (cart.length === 0) {
+        alert("Please add products to your cart first.");
+        return;
+    }
+
+    let message = "Hello Auntie Agi! I want to place an order:\n\n";
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        message += item.name +
+        "\nQuantity: " + item.quantity +
+        "\nUnit Price: GH₵" + item.price +
+        "\nSubtotal: GH₵" + subtotal +
+        "\n\n";
+    });
+
+    message += "TOTAL: GH₵" + total;
+    message += "\n\nPlease confirm my order. Thank you.";
+
+    let phone = "233548601942";
+
+    if (method === 'sms') {
+        // Opens the user's default SMS app with the order pre-filled
+        let smsUrl = "sms:+" + phone + "?body=" + encodeURIComponent(message);
+        window.location.href = smsUrl;
+    } else {
+        // Opens WhatsApp with the order pre-filled
+        let whatsappUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+        window.open(whatsappUrl, "_blank");
+    }
+}
+</script>
+
+</body>
+</html>
+```
